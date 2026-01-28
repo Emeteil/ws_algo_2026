@@ -25,3 +25,30 @@ func TestBloom_NoFalseNegatives(t *testing.T) {
 		}
 	}
 }
+
+// func TestBloom_ProcentageError(t *testing.T) {
+// 	f := New(1024, 3)
+// 	len := 1000
+
+// 	errorCount := 0
+// 	for i := 1; i < len; i += 2 {
+// 		key := []byte{byte(i)}
+// 		err := f.Add(key)
+// 		if err != nil {
+// 			t.Fatalf("Add(%q): %v", string(key), err)
+// 		}
+// 	}
+
+// 	for i := 1; i < len; i += 2 {
+// 		key := []byte{byte(i)}
+// 		ok, err := f.MayContain(key)
+// 		if err != nil {
+// 			t.Fatalf("MayContain(%q): %v", string(key), err)
+// 		}
+// 		if ok {
+// 			errorCount++
+// 		}
+// 	}
+
+// 	t.Fatalf("errorPercentage=%d", errorCount)
+// }
