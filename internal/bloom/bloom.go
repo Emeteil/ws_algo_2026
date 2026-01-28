@@ -39,7 +39,7 @@ func (f *Filter) Add(key []byte) error {
 func (f *Filter) hash(key []byte, j int) int {
 	result := 0
 	for i := 0; i < len(key); i++ {
-		result += int(key[i]) * j
+		result += int(key[i]) * (j + 1)
 	}
 	return result % int(f.size)
 }
